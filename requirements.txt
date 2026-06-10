@@ -1,0 +1,33 @@
+# ============================================
+# Lennox 项目 - 核心依赖
+# 安装方法: pip install -r requirements.txt
+# ============================================
+
+# --- AI/ML 核心 ---
+numpy>=1.24.0
+scipy>=1.10.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+
+# --- 深度学习（按需启用）---
+# torch>=2.0.0
+# tensorflow>=2.13.0
+# transformers>=4.30.0
+
+# --- 数据处理 ---
+openpyxl>=3.1.0
+python-dotenv>=1.0.0
+
+# --- Web 框架 ---
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# --- 工具库 ---
+tqdm>=4.65.0
+loguru>=0.7.0
+click>=8.1.0
+
+# --- 代码质量 ---
+black>=23.0.0
+isort>=5.12.0
+flake8>=6.0.0

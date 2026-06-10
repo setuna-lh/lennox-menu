@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📱 手机访问指引</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        h1 { font-size: 1.5rem; margin-bottom: 24px; color: #2d3436; }
+        #qrbox {
+            display: inline-block;
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 3px dashed #667eea;
+        }
+        #qrbox canvas, #qrbox img { display: block; }
+        .hint { color: #636e72; font-size: 0.85rem; margin-bottom: 20px; }
+        .url-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.95rem;
+        }
+        .url-box code {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .badge {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        .badge-customer { background: #fff0e8; color: #ff6b35; }
+        .badge-admin { background: #e0f7f5; color: #2ec4b6; }
+        .tip {
+            font-size: 0.82rem;
+            color: #636e72;
+            margin-top: 20px;
+            line-height: 1.8;
+            text-align: left;
+            background: #fdf6e3;
+            border-radius: 10px;
+            padding: 14px 18px;
+        }
+        .tip strong { color: #d48806; }
+        .btn-refresh {
+            margin-top: 8px;
+            padding: 6px 16px;
+            border: 1px solid #667eea;
+            background: #fff;
+            color: #667eea;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .btn-refresh:hover {
+            background: #667eea;
+            color: #fff;
+        }
+        .copy-btn {
+            background: none;
+            border: none;
+            color: #667eea;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-left: 8px;
+        }
+        .copy-btn:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🍽️ 智能点餐小程序</h1>
+
+        <div id="qrbox"></div>
+        <p class="hint">📷 手机扫一扫即可打开</p>
+
+        <div class="url-box">
+            <span>👤 顾客点餐</span>
+            <code id="customerUrl">-</code>
+            <span class="badge badge-customer">扫码</span>
+        </div>
+        <div class="url-box">
+            <span>⚙️ 管理后台</span>
+            <code id="adminUrl">-</code>
+            <span class="badge badge-admin">管理</span>
+        </div>
+        <button class="btn-refresh" onclick="location.reload()">🔄 检测新 IP</button>
+
+        <div class="tip">
+            <strong>⚠️ 使用前提：</strong><br>
+            ① 手机和电脑连接 <strong>同一个 WiFi</strong><br>
+            ② 防火墙已开放 5000 端口 ✓<br>
+            ③ 如果 IP 变了，点击 <strong>检测新 IP</strong><br>
+            ④ 手机浏览器打开上方网址，或扫码
+        </div>
+    </div>
+
+    <script>
+    // 自动获取本机局域网 IP
+    (async function() {
+        // 通过 WebRTC 获取局域网 IP
+        function getLocalIP() {
+            return new Promise((resolve, reject) => {
+                const pc = new RTCPeerConnection({ iceServers: [] });
+                pc.createDataChannel('');
+                pc.createOffer().then(offer => pc.setLocalDescription(offer));
+                pc.onicecandidate = (e) => {
+                    if (!e.candidate) return;
+                    const ip = e.candidate.candidate.match(/(\d+\.\d+\.\d+\.\d+)/);
+                    if (ip && ip[1].startsWith('192.168.')) {
+                        resolve(ip[1]);
+                        pc.close();
+                    } else if (ip && ip[1].startsWith('10.')) {
+                        resolve(ip[1]);
+                        pc.close();
+                    } else if (ip && ip[1].startsWith('172.')) {
+                        resolve(ip[1]);
+                        pc.close();
+                    }
+                };
+                setTimeout(() => reject('timeout'), 3000);
+            });
+        }
+
+        let ip = '192.168.7.17'; // 已知 IP 作为 fallback
+        try {
+            const detected = await getLocalIP();
+            if (detected) ip = detected;
+        } catch(e) {
+            // fallback to known IP
+        }
+
+        const customerUrl = `http://${ip}:5000`;
+        const adminUrl = `http://${ip}:5000/admin`;
+
+        // 显示 URL
+        document.getElementById('customerUrl').textContent = customerUrl;
+        document.getElementById('adminUrl').textContent = adminUrl;
+
+        // 生成二维码
+        const qrbox = document.getElementById('qrbox');
+        qrbox.innerHTML = '';
+        new QRCode(qrbox, {
+            text: customerUrl,
+            width: 200,
+            height: 200,
+            colorDark: '#2d3436',
+            colorLight: '#ffffff',
+        });
+    })();
+    </script>
+</body>
+</html>

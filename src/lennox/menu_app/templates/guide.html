@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📱 手机访问指引</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px 30px;
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        h1 { font-size: 1.5rem; margin-bottom: 20px; color: #2d3436; }
+        h1 span { display: block; font-size: 0.8rem; color: #636e72; margin-top: 4px; }
+        .qr-wrap {
+            display: inline-block;
+            background: #fff;
+            border-radius: 16px;
+            padding: 12px;
+            border: 3px dashed #667eea;
+            margin-bottom: 10px;
+        }
+        .qr-wrap img { display: block; width: 200px; height: 200px; }
+        .scan-hint {
+            color: #636e72;
+            font-size: 0.82rem;
+            margin-bottom: 20px;
+        }
+        .url-box {
+            background: #f5f3ff;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.92rem;
+        }
+        .url-box code {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .badge {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .badge-customer { background: #fff0e8; color: #ff6b35; }
+        .badge-admin { background: #e0f7f5; color: #2ec4b6; }
+        .tip {
+            font-size: 0.78rem;
+            color: #636e72;
+            margin-top: 18px;
+            line-height: 1.8;
+            text-align: left;
+            background: #fdf6e3;
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .tip strong { color: #d48806; }
+        .btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 20px;
+            border: 1px solid #667eea;
+            background: #fff;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            text-decoration: none;
+        }
+        .btn:hover { background: #667eea; color: #fff; }
+        .links { margin-bottom: 6px; }
+        .links a { color: #667eea; font-size: 0.82rem; text-decoration: none; margin: 0 8px; }
+        .links a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>
+            🍽️ 智能点餐
+            <span>AI 美食推荐 · 运势点餐</span>
+        </h1>
+
+        <div class="qr-wrap">
+            <img src="/static/qrcode.png" alt="扫码访问">
+        </div>
+        <p class="scan-hint">📷 用手机相机扫二维码即可打开</p>
+
+        <div class="url-box">
+            <span>👤 顾客点餐</span>
+            <code id="url">-</code>
+            <span class="badge badge-customer">扫码</span>
+        </div>
+        <div class="url-box">
+            <span>⚙️ 菜品管理</span>
+            <code id="adminUrl">-</code>
+            <span class="badge badge-admin">管理</span>
+        </div>
+
+        <div class="links">
+            <a href="/">→ 顾客页面</a>
+            <a href="/admin">→ 管理后台</a>
+        </div>
+
+        <div class="tip">
+            <strong>⚠️ 手机访问前提：</strong><br>
+            ① 手机与电脑连接 <strong>同一 WiFi</strong><br>
+            ② 防火墙已开放端口 ✓<br>
+            ③ 用手机相机扫码，或在浏览器输入上方网址<br>
+            ④ 如果 IP 变了，重启电脑上的服务即可
+        </div>
+    </div>
+
+    <script>
+        // 显示当前访问 URL
+        const host = window.location.host;
+        document.getElementById('url').textContent = 'http://' + host;
+        document.getElementById('adminUrl').textContent = 'http://' + host + '/admin';
+    </script>
+</body>
+</html>

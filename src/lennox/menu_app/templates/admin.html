@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍽️ 菜品管理 - 管理员后台</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <a href="/" class="logo">🍽️ <span>智能点餐</span></a>
+            <nav class="nav">
+                <a href="/" class="nav-link">顾客点餐</a>
+                <a href="/admin" class="nav-link active">管理菜品</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <!-- 侧边栏 -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-section">
+                <h3>📊 数据概览</h3>
+                <div class="stat-card">
+                    <div class="stat-value" id="statDishCount">-</div>
+                    <div class="stat-label">菜品总数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statOrderCount">-</div>
+                    <div class="stat-label">今日订单</div>
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <h3>📝 添加新菜品</h3>
+                <form id="addDishForm" onsubmit="addDish(event)">
+                    <div class="form-group">
+                        <label>菜品名称 *</label>
+                        <input type="text" id="addName" required placeholder="如：红烧排骨">
+                    </div>
+                    <div class="form-group">
+                        <label>分类</label>
+                        <input type="text" id="addCategory" placeholder="如：荤菜、甜品、饮品...">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>价格 ¥</label>
+                            <input type="number" id="addPrice" step="0.01" placeholder="0.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Emoji</label>
+                            <input type="text" id="addEmoji" placeholder="🍽️" maxlength="2">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>描述</label>
+                        <textarea id="addDesc" rows="2" placeholder="简短的菜品描述..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>标签（逗号分隔）</label>
+                        <input type="text" id="addTags" placeholder="辣, 下饭, 川味">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>辣度 (0-5)</label>
+                            <input type="number" id="addSpice" min="0" max="5" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>热量 (kcal)</label>
+                            <input type="number" id="addCal" value="0">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width">✅ 添加菜品</button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- 主区域 -->
+        <section class="admin-content">
+            <div class="panel-header">
+                <h2>📋 菜品列表</h2>
+                <div class="search-box">
+                    <input type="text" id="adminSearch" placeholder="🔍 搜索菜品..." oninput="filterAdminDishes()">
+                </div>
+            </div>
+            <div id="adminDishList" class="admin-dish-list">
+                <div class="loading">🍳 加载中...</div>
+            </div>
+
+            <!-- 最近订单 -->
+            <div class="panel-header" style="margin-top:32px">
+                <h2>📦 最近订单</h2>
+            </div>
+            <div id="orderList" class="order-list">
+                <div class="loading">加载中...</div>
+            </div>
+        </section>
+
+        <!-- 编辑弹窗 -->
+        <div id="editModal" class="modal hidden">
+            <div class="modal-content modal-wide">
+                <h2>✏️ 编辑菜品</h2>
+                <form id="editDishForm" onsubmit="saveEditDish(event)">
+                    <input type="hidden" id="editId">
+                    <div class="form-group">
+                        <label>名称</label>
+                        <input type="text" id="editName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>分类</label>
+                            <input type="text" id="editCategory">
+                        </div>
+                        <div class="form-group">
+                            <label>价格 ¥</label>
+                            <input type="number" id="editPrice" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>描述</label>
+                        <textarea id="editDesc" rows="2"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>标签（逗号分隔）</label>
+                        <input type="text" id="editTags">
+                    </div>
+                    <div class="form-row">
+                        <button type="submit" class="btn btn-primary">💾 保存</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeEditModal()">取消</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/admin.js"></script>
+</body>
+</html>

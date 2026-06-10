@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍽️ 智能点餐 - AI 美食推荐</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- ===== 顶部导航 ===== -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="/" class="logo">🍽️ <span>智能点餐</span></a>
+            <nav class="nav">
+                <a href="/" class="nav-link active">顾客点餐</a>
+                <a href="/admin" class="nav-link">管理菜品</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- ===== 左侧：菜单区 ===== -->
+        <section class="panel menu-panel">
+            <div class="panel-header">
+                <h2>📋 今日菜单</h2>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 搜索菜品..." oninput="filterDishes()">
+                </div>
+            </div>
+            <div id="categoryTabs" class="category-tabs"></div>
+            <div id="dishList" class="dish-list">
+                <div class="loading">🍳 正在加载菜单...</div>
+            </div>
+        </section>
+
+        <!-- ===== 中间：AI 推荐区 ===== -->
+        <section class="panel ai-panel">
+            <div class="panel-header">
+                <h2>🤖 AI 智能推荐</h2>
+                <span class="badge">内嵌模型</span>
+            </div>
+
+            <!-- 运势签 -->
+            <div class="fortune-card" id="fortuneCard">
+                <div class="fortune-emoji" id="fortuneEmoji">🎯</div>
+                <div class="fortune-level" id="fortuneLevel">点击抽签</div>
+                <div class="fortune-text" id="fortuneText">看看今日运势如何？</div>
+                <button class="btn btn-fortune" onclick="drawFortune()">🎋 抽取今日运势签</button>
+            </div>
+
+            <!-- 心情选择 -->
+            <div class="selector-group">
+                <label>😊 现在的心情</label>
+                <div class="tag-grid" id="moodSelector"></div>
+            </div>
+
+            <!-- 口味选择 -->
+            <div class="selector-group">
+                <label>👅 口味偏好</label>
+                <div class="tag-grid" id="tasteSelector"></div>
+            </div>
+
+            <!-- 推荐按钮 -->
+            <button class="btn btn-ai" onclick="getRecommendation()">
+                ✨ 让 AI 为我推荐
+            </button>
+
+            <!-- 推荐结果 -->
+            <div id="aiResult" class="ai-result hidden">
+                <div class="ai-result-header">
+                    <span id="aiMoodMsg" class="ai-mood-msg"></span>
+                </div>
+                <div id="aiRecommendList" class="ai-recommend-list"></div>
+            </div>
+        </section>
+
+        <!-- ===== 右侧：购物车 ===== -->
+        <section class="panel cart-panel">
+            <div class="panel-header">
+                <h2>🛒 我的点餐</h2>
+                <button class="btn-text" onclick="clearCart()">清空</button>
+            </div>
+            <div id="cartItems" class="cart-items">
+                <div class="cart-empty">还没有点餐哦~<br>点击菜品添加吧！</div>
+            </div>
+            <div class="cart-footer" id="cartFooter" style="display:none">
+                <div class="cart-total">
+                    <span>合计</span>
+                    <strong id="cartTotal">¥0.00</strong>
+                </div>
+                <button class="btn btn-order" onclick="submitOrder()">📝 确认下单</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== 下单成功弹窗 ===== -->
+    <div id="orderModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-emoji">🎉</div>
+            <h2>下单成功！</h2>
+            <p id="modalMsg"></p>
+            <button class="btn btn-primary" onclick="closeModal()">好的</button>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
